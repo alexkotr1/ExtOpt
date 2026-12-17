@@ -1,0 +1,1133 @@
+Terminals unused in grammar
+
+    LEX_ERROR
+
+
+Grammar
+
+    0 $accept: program $end
+
+    1 program: program_items
+
+    2 program_items: statement
+    3              | program_items statement
+
+    4 block_items: ε
+    5            | block_items statement
+
+    6 statement: KW_LET IDENTIFIER ASSIGN expression SEMICOLON
+    7          | assignment SEMICOLON
+    8          | KW_PRINT LPAREN print_item RPAREN SEMICOLON
+    9          | block
+   10          | KW_IF LPAREN condition RPAREN block
+   11          | KW_IF LPAREN condition RPAREN block KW_ELSE block
+   12          | KW_DO block KW_WHILE LPAREN condition RPAREN SEMICOLON
+   13          | KW_WHILE LPAREN condition RPAREN block
+   14          | KW_INT IDENTIFIER SEMICOLON
+   15          | KW_INT IDENTIFIER ASSIGN expression SEMICOLON
+   16          | KW_FOR LPAREN assignment SEMICOLON condition SEMICOLON assignment RPAREN block
+
+   17 block_open: LBRACE
+
+   18 block: block_open block_items RBRACE
+
+   19 assignment: IDENTIFIER ASSIGN expression
+
+   20 print_item: expression
+   21           | quoted_text
+
+   22 quoted_text: STRING_BEGIN text_opt STRING_END
+
+   23 text_opt: ε
+   24         | STRING_TEXT
+
+   25 condition: expression relop expression
+
+   26 relop: EQ
+   27      | NE
+   28      | LT
+   29      | LE
+   30      | GT
+   31      | GE
+
+   32 expression: expression PLUS term
+   33           | expression MINUS term
+   34           | term
+
+   35 term: term STAR unary
+   36     | term SLASH unary
+   37     | term PERCENT unary
+   38     | unary
+
+   39 unary: PLUS unary
+   40      | MINUS unary
+   41      | primary
+
+   42 primary: INT_LITERAL
+   43        | IDENTIFIER
+   44        | LPAREN expression RPAREN
+
+
+Terminals, with rules where they appear
+
+    $end (0) 0
+    error (256)
+    IDENTIFIER <node> (258) 6 14 15 19 43
+    INT_LITERAL <node> (259) 42
+    KW_LET (260) 6
+    KW_INT (261) 14 15
+    KW_PRINT (262) 8
+    ASSIGN (263) 6 15 19
+    PLUS (264) 32 39
+    MINUS (265) 33 40
+    SEMICOLON (266) 6 7 8 12 14 15 16
+    LPAREN (267) 8 10 11 12 13 16 44
+    RPAREN (268) 8 10 11 12 13 16 44
+    LEX_ERROR (269)
+    KW_IF (270) 10 11
+    KW_ELSE (271) 11
+    KW_WHILE (272) 12 13
+    KW_FOR (273) 16
+    KW_DO (274) 12
+    STRING_BEGIN (275) 22
+    STRING_END (276) 22
+    STRING_TEXT <node> (277) 24
+    EQ (278) 26
+    NE (279) 27
+    LT (280) 28
+    LE (281) 29
+    GT (282) 30
+    GE (283) 31
+    STAR (284) 35
+    SLASH (285) 36
+    PERCENT (286) 37
+    LBRACE (287) 17
+    RBRACE (288) 18
+
+
+Nonterminals, with rules where they appear
+
+    $accept (34)
+        on left: 0
+    program (35)
+        on left: 1
+        on right: 0
+    program_items <node> (36)
+        on left: 2 3
+        on right: 1 3
+    block_items <node> (37)
+        on left: 4 5
+        on right: 5 18
+    statement <node> (38)
+        on left: 6 7 8 9 10 11 12 13 14 15 16
+        on right: 2 3 5
+    block_open <scope> (39)
+        on left: 17
+        on right: 18
+    block <node> (40)
+        on left: 18
+        on right: 9 10 11 12 13 16
+    assignment <node> (41)
+        on left: 19
+        on right: 7 16
+    print_item <node> (42)
+        on left: 20 21
+        on right: 8
+    quoted_text <node> (43)
+        on left: 22
+        on right: 21
+    text_opt <node> (44)
+        on left: 23 24
+        on right: 22
+    condition <node> (45)
+        on left: 25
+        on right: 10 11 12 13 16
+    relop <op> (46)
+        on left: 26 27 28 29 30 31
+        on right: 25
+    expression <node> (47)
+        on left: 32 33 34
+        on right: 6 15 19 20 25 32 33 44
+    term <node> (48)
+        on left: 35 36 37 38
+        on right: 32 33 34 35 36 37
+    unary <node> (49)
+        on left: 39 40 41
+        on right: 35 36 37 38 39 40
+    primary <node> (50)
+        on left: 42 43 44
+        on right: 41
+
+
+State 0
+
+    0 $accept: • program $end
+
+    IDENTIFIER  shift, and go to state 1
+    KW_LET      shift, and go to state 2
+    KW_INT      shift, and go to state 3
+    KW_PRINT    shift, and go to state 4
+    KW_IF       shift, and go to state 5
+    KW_WHILE    shift, and go to state 6
+    KW_FOR      shift, and go to state 7
+    KW_DO       shift, and go to state 8
+    LBRACE      shift, and go to state 9
+
+    program        go to state 10
+    program_items  go to state 11
+    statement      go to state 12
+    block_open     go to state 13
+    block          go to state 14
+    assignment     go to state 15
+
+
+State 1
+
+   19 assignment: IDENTIFIER • ASSIGN expression
+
+    ASSIGN  shift, and go to state 16
+
+
+State 2
+
+    6 statement: KW_LET • IDENTIFIER ASSIGN expression SEMICOLON
+
+    IDENTIFIER  shift, and go to state 17
+
+
+State 3
+
+   14 statement: KW_INT • IDENTIFIER SEMICOLON
+   15          | KW_INT • IDENTIFIER ASSIGN expression SEMICOLON
+
+    IDENTIFIER  shift, and go to state 18
+
+
+State 4
+
+    8 statement: KW_PRINT • LPAREN print_item RPAREN SEMICOLON
+
+    LPAREN  shift, and go to state 19
+
+
+State 5
+
+   10 statement: KW_IF • LPAREN condition RPAREN block
+   11          | KW_IF • LPAREN condition RPAREN block KW_ELSE block
+
+    LPAREN  shift, and go to state 20
+
+
+State 6
+
+   13 statement: KW_WHILE • LPAREN condition RPAREN block
+
+    LPAREN  shift, and go to state 21
+
+
+State 7
+
+   16 statement: KW_FOR • LPAREN assignment SEMICOLON condition SEMICOLON assignment RPAREN block
+
+    LPAREN  shift, and go to state 22
+
+
+State 8
+
+   12 statement: KW_DO • block KW_WHILE LPAREN condition RPAREN SEMICOLON
+
+    LBRACE  shift, and go to state 9
+
+    block_open  go to state 13
+    block       go to state 23
+
+
+State 9
+
+   17 block_open: LBRACE •
+
+    $default  reduce using rule 17 (block_open)
+
+
+State 10
+
+    0 $accept: program • $end
+
+    $end  shift, and go to state 24
+
+
+State 11
+
+    1 program: program_items •
+    3 program_items: program_items • statement
+
+    IDENTIFIER  shift, and go to state 1
+    KW_LET      shift, and go to state 2
+    KW_INT      shift, and go to state 3
+    KW_PRINT    shift, and go to state 4
+    KW_IF       shift, and go to state 5
+    KW_WHILE    shift, and go to state 6
+    KW_FOR      shift, and go to state 7
+    KW_DO       shift, and go to state 8
+    LBRACE      shift, and go to state 9
+
+    $default  reduce using rule 1 (program)
+
+    statement   go to state 25
+    block_open  go to state 13
+    block       go to state 14
+    assignment  go to state 15
+
+
+State 12
+
+    2 program_items: statement •
+
+    $default  reduce using rule 2 (program_items)
+
+
+State 13
+
+   18 block: block_open • block_items RBRACE
+
+    $default  reduce using rule 4 (block_items)
+
+    block_items  go to state 26
+
+
+State 14
+
+    9 statement: block •
+
+    $default  reduce using rule 9 (statement)
+
+
+State 15
+
+    7 statement: assignment • SEMICOLON
+
+    SEMICOLON  shift, and go to state 27
+
+
+State 16
+
+   19 assignment: IDENTIFIER ASSIGN • expression
+
+    IDENTIFIER   shift, and go to state 28
+    INT_LITERAL  shift, and go to state 29
+    PLUS         shift, and go to state 30
+    MINUS        shift, and go to state 31
+    LPAREN       shift, and go to state 32
+
+    expression  go to state 33
+    term        go to state 34
+    unary       go to state 35
+    primary     go to state 36
+
+
+State 17
+
+    6 statement: KW_LET IDENTIFIER • ASSIGN expression SEMICOLON
+
+    ASSIGN  shift, and go to state 37
+
+
+State 18
+
+   14 statement: KW_INT IDENTIFIER • SEMICOLON
+   15          | KW_INT IDENTIFIER • ASSIGN expression SEMICOLON
+
+    ASSIGN     shift, and go to state 38
+    SEMICOLON  shift, and go to state 39
+
+
+State 19
+
+    8 statement: KW_PRINT LPAREN • print_item RPAREN SEMICOLON
+
+    IDENTIFIER    shift, and go to state 28
+    INT_LITERAL   shift, and go to state 29
+    PLUS          shift, and go to state 30
+    MINUS         shift, and go to state 31
+    LPAREN        shift, and go to state 32
+    STRING_BEGIN  shift, and go to state 40
+
+    print_item   go to state 41
+    quoted_text  go to state 42
+    expression   go to state 43
+    term         go to state 34
+    unary        go to state 35
+    primary      go to state 36
+
+
+State 20
+
+   10 statement: KW_IF LPAREN • condition RPAREN block
+   11          | KW_IF LPAREN • condition RPAREN block KW_ELSE block
+
+    IDENTIFIER   shift, and go to state 28
+    INT_LITERAL  shift, and go to state 29
+    PLUS         shift, and go to state 30
+    MINUS        shift, and go to state 31
+    LPAREN       shift, and go to state 32
+
+    condition   go to state 44
+    expression  go to state 45
+    term        go to state 34
+    unary       go to state 35
+    primary     go to state 36
+
+
+State 21
+
+   13 statement: KW_WHILE LPAREN • condition RPAREN block
+
+    IDENTIFIER   shift, and go to state 28
+    INT_LITERAL  shift, and go to state 29
+    PLUS         shift, and go to state 30
+    MINUS        shift, and go to state 31
+    LPAREN       shift, and go to state 32
+
+    condition   go to state 46
+    expression  go to state 45
+    term        go to state 34
+    unary       go to state 35
+    primary     go to state 36
+
+
+State 22
+
+   16 statement: KW_FOR LPAREN • assignment SEMICOLON condition SEMICOLON assignment RPAREN block
+
+    IDENTIFIER  shift, and go to state 1
+
+    assignment  go to state 47
+
+
+State 23
+
+   12 statement: KW_DO block • KW_WHILE LPAREN condition RPAREN SEMICOLON
+
+    KW_WHILE  shift, and go to state 48
+
+
+State 24
+
+    0 $accept: program $end •
+
+    $default  accept
+
+
+State 25
+
+    3 program_items: program_items statement •
+
+    $default  reduce using rule 3 (program_items)
+
+
+State 26
+
+    5 block_items: block_items • statement
+   18 block: block_open block_items • RBRACE
+
+    IDENTIFIER  shift, and go to state 1
+    KW_LET      shift, and go to state 2
+    KW_INT      shift, and go to state 3
+    KW_PRINT    shift, and go to state 4
+    KW_IF       shift, and go to state 5
+    KW_WHILE    shift, and go to state 6
+    KW_FOR      shift, and go to state 7
+    KW_DO       shift, and go to state 8
+    LBRACE      shift, and go to state 9
+    RBRACE      shift, and go to state 49
+
+    statement   go to state 50
+    block_open  go to state 13
+    block       go to state 14
+    assignment  go to state 15
+
+
+State 27
+
+    7 statement: assignment SEMICOLON •
+
+    $default  reduce using rule 7 (statement)
+
+
+State 28
+
+   43 primary: IDENTIFIER •
+
+    $default  reduce using rule 43 (primary)
+
+
+State 29
+
+   42 primary: INT_LITERAL •
+
+    $default  reduce using rule 42 (primary)
+
+
+State 30
+
+   39 unary: PLUS • unary
+
+    IDENTIFIER   shift, and go to state 28
+    INT_LITERAL  shift, and go to state 29
+    PLUS         shift, and go to state 30
+    MINUS        shift, and go to state 31
+    LPAREN       shift, and go to state 32
+
+    unary    go to state 51
+    primary  go to state 36
+
+
+State 31
+
+   40 unary: MINUS • unary
+
+    IDENTIFIER   shift, and go to state 28
+    INT_LITERAL  shift, and go to state 29
+    PLUS         shift, and go to state 30
+    MINUS        shift, and go to state 31
+    LPAREN       shift, and go to state 32
+
+    unary    go to state 52
+    primary  go to state 36
+
+
+State 32
+
+   44 primary: LPAREN • expression RPAREN
+
+    IDENTIFIER   shift, and go to state 28
+    INT_LITERAL  shift, and go to state 29
+    PLUS         shift, and go to state 30
+    MINUS        shift, and go to state 31
+    LPAREN       shift, and go to state 32
+
+    expression  go to state 53
+    term        go to state 34
+    unary       go to state 35
+    primary     go to state 36
+
+
+State 33
+
+   19 assignment: IDENTIFIER ASSIGN expression •
+   32 expression: expression • PLUS term
+   33           | expression • MINUS term
+
+    PLUS   shift, and go to state 54
+    MINUS  shift, and go to state 55
+
+    $default  reduce using rule 19 (assignment)
+
+
+State 34
+
+   34 expression: term •
+   35 term: term • STAR unary
+   36     | term • SLASH unary
+   37     | term • PERCENT unary
+
+    STAR     shift, and go to state 56
+    SLASH    shift, and go to state 57
+    PERCENT  shift, and go to state 58
+
+    $default  reduce using rule 34 (expression)
+
+
+State 35
+
+   38 term: unary •
+
+    $default  reduce using rule 38 (term)
+
+
+State 36
+
+   41 unary: primary •
+
+    $default  reduce using rule 41 (unary)
+
+
+State 37
+
+    6 statement: KW_LET IDENTIFIER ASSIGN • expression SEMICOLON
+
+    IDENTIFIER   shift, and go to state 28
+    INT_LITERAL  shift, and go to state 29
+    PLUS         shift, and go to state 30
+    MINUS        shift, and go to state 31
+    LPAREN       shift, and go to state 32
+
+    expression  go to state 59
+    term        go to state 34
+    unary       go to state 35
+    primary     go to state 36
+
+
+State 38
+
+   15 statement: KW_INT IDENTIFIER ASSIGN • expression SEMICOLON
+
+    IDENTIFIER   shift, and go to state 28
+    INT_LITERAL  shift, and go to state 29
+    PLUS         shift, and go to state 30
+    MINUS        shift, and go to state 31
+    LPAREN       shift, and go to state 32
+
+    expression  go to state 60
+    term        go to state 34
+    unary       go to state 35
+    primary     go to state 36
+
+
+State 39
+
+   14 statement: KW_INT IDENTIFIER SEMICOLON •
+
+    $default  reduce using rule 14 (statement)
+
+
+State 40
+
+   22 quoted_text: STRING_BEGIN • text_opt STRING_END
+
+    STRING_TEXT  shift, and go to state 61
+
+    $default  reduce using rule 23 (text_opt)
+
+    text_opt  go to state 62
+
+
+State 41
+
+    8 statement: KW_PRINT LPAREN print_item • RPAREN SEMICOLON
+
+    RPAREN  shift, and go to state 63
+
+
+State 42
+
+   21 print_item: quoted_text •
+
+    $default  reduce using rule 21 (print_item)
+
+
+State 43
+
+   20 print_item: expression •
+   32 expression: expression • PLUS term
+   33           | expression • MINUS term
+
+    PLUS   shift, and go to state 54
+    MINUS  shift, and go to state 55
+
+    $default  reduce using rule 20 (print_item)
+
+
+State 44
+
+   10 statement: KW_IF LPAREN condition • RPAREN block
+   11          | KW_IF LPAREN condition • RPAREN block KW_ELSE block
+
+    RPAREN  shift, and go to state 64
+
+
+State 45
+
+   25 condition: expression • relop expression
+   32 expression: expression • PLUS term
+   33           | expression • MINUS term
+
+    PLUS   shift, and go to state 54
+    MINUS  shift, and go to state 55
+    EQ     shift, and go to state 65
+    NE     shift, and go to state 66
+    LT     shift, and go to state 67
+    LE     shift, and go to state 68
+    GT     shift, and go to state 69
+    GE     shift, and go to state 70
+
+    relop  go to state 71
+
+
+State 46
+
+   13 statement: KW_WHILE LPAREN condition • RPAREN block
+
+    RPAREN  shift, and go to state 72
+
+
+State 47
+
+   16 statement: KW_FOR LPAREN assignment • SEMICOLON condition SEMICOLON assignment RPAREN block
+
+    SEMICOLON  shift, and go to state 73
+
+
+State 48
+
+   12 statement: KW_DO block KW_WHILE • LPAREN condition RPAREN SEMICOLON
+
+    LPAREN  shift, and go to state 74
+
+
+State 49
+
+   18 block: block_open block_items RBRACE •
+
+    $default  reduce using rule 18 (block)
+
+
+State 50
+
+    5 block_items: block_items statement •
+
+    $default  reduce using rule 5 (block_items)
+
+
+State 51
+
+   39 unary: PLUS unary •
+
+    $default  reduce using rule 39 (unary)
+
+
+State 52
+
+   40 unary: MINUS unary •
+
+    $default  reduce using rule 40 (unary)
+
+
+State 53
+
+   32 expression: expression • PLUS term
+   33           | expression • MINUS term
+   44 primary: LPAREN expression • RPAREN
+
+    PLUS    shift, and go to state 54
+    MINUS   shift, and go to state 55
+    RPAREN  shift, and go to state 75
+
+
+State 54
+
+   32 expression: expression PLUS • term
+
+    IDENTIFIER   shift, and go to state 28
+    INT_LITERAL  shift, and go to state 29
+    PLUS         shift, and go to state 30
+    MINUS        shift, and go to state 31
+    LPAREN       shift, and go to state 32
+
+    term     go to state 76
+    unary    go to state 35
+    primary  go to state 36
+
+
+State 55
+
+   33 expression: expression MINUS • term
+
+    IDENTIFIER   shift, and go to state 28
+    INT_LITERAL  shift, and go to state 29
+    PLUS         shift, and go to state 30
+    MINUS        shift, and go to state 31
+    LPAREN       shift, and go to state 32
+
+    term     go to state 77
+    unary    go to state 35
+    primary  go to state 36
+
+
+State 56
+
+   35 term: term STAR • unary
+
+    IDENTIFIER   shift, and go to state 28
+    INT_LITERAL  shift, and go to state 29
+    PLUS         shift, and go to state 30
+    MINUS        shift, and go to state 31
+    LPAREN       shift, and go to state 32
+
+    unary    go to state 78
+    primary  go to state 36
+
+
+State 57
+
+   36 term: term SLASH • unary
+
+    IDENTIFIER   shift, and go to state 28
+    INT_LITERAL  shift, and go to state 29
+    PLUS         shift, and go to state 30
+    MINUS        shift, and go to state 31
+    LPAREN       shift, and go to state 32
+
+    unary    go to state 79
+    primary  go to state 36
+
+
+State 58
+
+   37 term: term PERCENT • unary
+
+    IDENTIFIER   shift, and go to state 28
+    INT_LITERAL  shift, and go to state 29
+    PLUS         shift, and go to state 30
+    MINUS        shift, and go to state 31
+    LPAREN       shift, and go to state 32
+
+    unary    go to state 80
+    primary  go to state 36
+
+
+State 59
+
+    6 statement: KW_LET IDENTIFIER ASSIGN expression • SEMICOLON
+   32 expression: expression • PLUS term
+   33           | expression • MINUS term
+
+    PLUS       shift, and go to state 54
+    MINUS      shift, and go to state 55
+    SEMICOLON  shift, and go to state 81
+
+
+State 60
+
+   15 statement: KW_INT IDENTIFIER ASSIGN expression • SEMICOLON
+   32 expression: expression • PLUS term
+   33           | expression • MINUS term
+
+    PLUS       shift, and go to state 54
+    MINUS      shift, and go to state 55
+    SEMICOLON  shift, and go to state 82
+
+
+State 61
+
+   24 text_opt: STRING_TEXT •
+
+    $default  reduce using rule 24 (text_opt)
+
+
+State 62
+
+   22 quoted_text: STRING_BEGIN text_opt • STRING_END
+
+    STRING_END  shift, and go to state 83
+
+
+State 63
+
+    8 statement: KW_PRINT LPAREN print_item RPAREN • SEMICOLON
+
+    SEMICOLON  shift, and go to state 84
+
+
+State 64
+
+   10 statement: KW_IF LPAREN condition RPAREN • block
+   11          | KW_IF LPAREN condition RPAREN • block KW_ELSE block
+
+    LBRACE  shift, and go to state 9
+
+    block_open  go to state 13
+    block       go to state 85
+
+
+State 65
+
+   26 relop: EQ •
+
+    $default  reduce using rule 26 (relop)
+
+
+State 66
+
+   27 relop: NE •
+
+    $default  reduce using rule 27 (relop)
+
+
+State 67
+
+   28 relop: LT •
+
+    $default  reduce using rule 28 (relop)
+
+
+State 68
+
+   29 relop: LE •
+
+    $default  reduce using rule 29 (relop)
+
+
+State 69
+
+   30 relop: GT •
+
+    $default  reduce using rule 30 (relop)
+
+
+State 70
+
+   31 relop: GE •
+
+    $default  reduce using rule 31 (relop)
+
+
+State 71
+
+   25 condition: expression relop • expression
+
+    IDENTIFIER   shift, and go to state 28
+    INT_LITERAL  shift, and go to state 29
+    PLUS         shift, and go to state 30
+    MINUS        shift, and go to state 31
+    LPAREN       shift, and go to state 32
+
+    expression  go to state 86
+    term        go to state 34
+    unary       go to state 35
+    primary     go to state 36
+
+
+State 72
+
+   13 statement: KW_WHILE LPAREN condition RPAREN • block
+
+    LBRACE  shift, and go to state 9
+
+    block_open  go to state 13
+    block       go to state 87
+
+
+State 73
+
+   16 statement: KW_FOR LPAREN assignment SEMICOLON • condition SEMICOLON assignment RPAREN block
+
+    IDENTIFIER   shift, and go to state 28
+    INT_LITERAL  shift, and go to state 29
+    PLUS         shift, and go to state 30
+    MINUS        shift, and go to state 31
+    LPAREN       shift, and go to state 32
+
+    condition   go to state 88
+    expression  go to state 45
+    term        go to state 34
+    unary       go to state 35
+    primary     go to state 36
+
+
+State 74
+
+   12 statement: KW_DO block KW_WHILE LPAREN • condition RPAREN SEMICOLON
+
+    IDENTIFIER   shift, and go to state 28
+    INT_LITERAL  shift, and go to state 29
+    PLUS         shift, and go to state 30
+    MINUS        shift, and go to state 31
+    LPAREN       shift, and go to state 32
+
+    condition   go to state 89
+    expression  go to state 45
+    term        go to state 34
+    unary       go to state 35
+    primary     go to state 36
+
+
+State 75
+
+   44 primary: LPAREN expression RPAREN •
+
+    $default  reduce using rule 44 (primary)
+
+
+State 76
+
+   32 expression: expression PLUS term •
+   35 term: term • STAR unary
+   36     | term • SLASH unary
+   37     | term • PERCENT unary
+
+    STAR     shift, and go to state 56
+    SLASH    shift, and go to state 57
+    PERCENT  shift, and go to state 58
+
+    $default  reduce using rule 32 (expression)
+
+
+State 77
+
+   33 expression: expression MINUS term •
+   35 term: term • STAR unary
+   36     | term • SLASH unary
+   37     | term • PERCENT unary
+
+    STAR     shift, and go to state 56
+    SLASH    shift, and go to state 57
+    PERCENT  shift, and go to state 58
+
+    $default  reduce using rule 33 (expression)
+
+
+State 78
+
+   35 term: term STAR unary •
+
+    $default  reduce using rule 35 (term)
+
+
+State 79
+
+   36 term: term SLASH unary •
+
+    $default  reduce using rule 36 (term)
+
+
+State 80
+
+   37 term: term PERCENT unary •
+
+    $default  reduce using rule 37 (term)
+
+
+State 81
+
+    6 statement: KW_LET IDENTIFIER ASSIGN expression SEMICOLON •
+
+    $default  reduce using rule 6 (statement)
+
+
+State 82
+
+   15 statement: KW_INT IDENTIFIER ASSIGN expression SEMICOLON •
+
+    $default  reduce using rule 15 (statement)
+
+
+State 83
+
+   22 quoted_text: STRING_BEGIN text_opt STRING_END •
+
+    $default  reduce using rule 22 (quoted_text)
+
+
+State 84
+
+    8 statement: KW_PRINT LPAREN print_item RPAREN SEMICOLON •
+
+    $default  reduce using rule 8 (statement)
+
+
+State 85
+
+   10 statement: KW_IF LPAREN condition RPAREN block •
+   11          | KW_IF LPAREN condition RPAREN block • KW_ELSE block
+
+    KW_ELSE  shift, and go to state 90
+
+    $default  reduce using rule 10 (statement)
+
+
+State 86
+
+   25 condition: expression relop expression •
+   32 expression: expression • PLUS term
+   33           | expression • MINUS term
+
+    PLUS   shift, and go to state 54
+    MINUS  shift, and go to state 55
+
+    $default  reduce using rule 25 (condition)
+
+
+State 87
+
+   13 statement: KW_WHILE LPAREN condition RPAREN block •
+
+    $default  reduce using rule 13 (statement)
+
+
+State 88
+
+   16 statement: KW_FOR LPAREN assignment SEMICOLON condition • SEMICOLON assignment RPAREN block
+
+    SEMICOLON  shift, and go to state 91
+
+
+State 89
+
+   12 statement: KW_DO block KW_WHILE LPAREN condition • RPAREN SEMICOLON
+
+    RPAREN  shift, and go to state 92
+
+
+State 90
+
+   11 statement: KW_IF LPAREN condition RPAREN block KW_ELSE • block
+
+    LBRACE  shift, and go to state 9
+
+    block_open  go to state 13
+    block       go to state 93
+
+
+State 91
+
+   16 statement: KW_FOR LPAREN assignment SEMICOLON condition SEMICOLON • assignment RPAREN block
+
+    IDENTIFIER  shift, and go to state 1
+
+    assignment  go to state 94
+
+
+State 92
+
+   12 statement: KW_DO block KW_WHILE LPAREN condition RPAREN • SEMICOLON
+
+    SEMICOLON  shift, and go to state 95
+
+
+State 93
+
+   11 statement: KW_IF LPAREN condition RPAREN block KW_ELSE block •
+
+    $default  reduce using rule 11 (statement)
+
+
+State 94
+
+   16 statement: KW_FOR LPAREN assignment SEMICOLON condition SEMICOLON assignment • RPAREN block
+
+    RPAREN  shift, and go to state 96
+
+
+State 95
+
+   12 statement: KW_DO block KW_WHILE LPAREN condition RPAREN SEMICOLON •
+
+    $default  reduce using rule 12 (statement)
+
+
+State 96
+
+   16 statement: KW_FOR LPAREN assignment SEMICOLON condition SEMICOLON assignment RPAREN • block
+
+    LBRACE  shift, and go to state 9
+
+    block_open  go to state 13
+    block       go to state 97
+
+
+State 97
+
+   16 statement: KW_FOR LPAREN assignment SEMICOLON condition SEMICOLON assignment RPAREN block •
+
+    $default  reduce using rule 16 (statement)

@@ -1,0 +1,19 @@
+digraph "CFG for 'main' function" {
+	label="CFG for 'main' function";
+
+	Node0x5b1cf1f864c0 [shape=record,color="#3d50c3ff", style=filled, fillcolor="#d0473d70" fontname="Courier",label="{entry:\l|  %v2 = alloca i32, align 4\l  %v6 = alloca i32, align 4\l  %v9 = alloca i32, align 4\l  store i32 6, ptr %v2, align 4\l  store i32 1, ptr %v6, align 4\l  store i32 2, ptr %v9, align 4\l  %t1 = load i32, ptr %v2, align 4\l  %t2 = icmp sge i32 %t1, 2\l  br i1 %t2, label %if.then.1, label %if.else.1\l|{<s0>T|<s1>F}}"];
+	Node0x5b1cf1f864c0:s0 -> Node0x5b1cf1f875a0[tooltip="entry -> if.then.1\nProbability 50.00%" ];
+	Node0x5b1cf1f864c0:s1 -> Node0x5b1cf1f87620[tooltip="entry -> if.else.1\nProbability 50.00%" ];
+	Node0x5b1cf1f875a0 [shape=record,color="#3d50c3ff", style=filled, fillcolor="#d6524470" fontname="Courier",label="{if.then.1:\l|  br label %do.body.2\l}"];
+	Node0x5b1cf1f875a0 -> Node0x5b1cf1f877b0[tooltip="if.then.1 -> do.body.2\nProbability 100.00%" ];
+	Node0x5b1cf1f877b0 [shape=record,color="#b70d28ff", style=filled, fillcolor="#b70d2870" fontname="Courier",label="{do.body.2:\l|  %t3 = load i32, ptr %v6, align 4\l  %t4 = load i32, ptr %v9, align 4\l  %t5 = mul i32 %t3, %t4\l  store i32 %t5, ptr %v6, align 4\l  %t6 = load i32, ptr %v9, align 4\l  %t7 = add i32 %t6, 1\l  store i32 %t7, ptr %v9, align 4\l  br label %do.cond.2\l}"];
+	Node0x5b1cf1f877b0 -> Node0x5b1cf1f87da0[tooltip="do.body.2 -> do.cond.2\nProbability 100.00%" ];
+	Node0x5b1cf1f87da0 [shape=record,color="#b70d28ff", style=filled, fillcolor="#b70d2870" fontname="Courier",label="{do.cond.2:\l|  %t8 = load i32, ptr %v9, align 4\l  %t9 = load i32, ptr %v2, align 4\l  %t10 = icmp sle i32 %t8, %t9\l  br i1 %t10, label %do.body.2, label %do.end.2\l|{<s0>T|<s1>F}}"];
+	Node0x5b1cf1f87da0:s0 -> Node0x5b1cf1f877b0[tooltip="do.cond.2 -> do.body.2\nProbability 96.88%" ];
+	Node0x5b1cf1f87da0:s1 -> Node0x5b1cf1f87ff0[tooltip="do.cond.2 -> do.end.2\nProbability 3.12%" ];
+	Node0x5b1cf1f87ff0 [shape=record,color="#3d50c3ff", style=filled, fillcolor="#d6524470" fontname="Courier",label="{do.end.2:\l|  br label %if.end.1\l}"];
+	Node0x5b1cf1f87ff0 -> Node0x5b1cf1f88120[tooltip="do.end.2 -> if.end.1\nProbability 100.00%" ];
+	Node0x5b1cf1f87620 [shape=record,color="#3d50c3ff", style=filled, fillcolor="#d6524470" fontname="Courier",label="{if.else.1:\l|  br label %if.end.1\l}"];
+	Node0x5b1cf1f87620 -> Node0x5b1cf1f88120[tooltip="if.else.1 -> if.end.1\nProbability 100.00%" ];
+	Node0x5b1cf1f88120 [shape=record,color="#3d50c3ff", style=filled, fillcolor="#d0473d70" fontname="Courier",label="{if.end.1:\l|  %t11 = load i32, ptr %v6, align 4\l  %0 = call i32 (ptr, ...) @printf(ptr @.fmt.int, i32 %t11)\l  ret i32 0\l}"];
+}

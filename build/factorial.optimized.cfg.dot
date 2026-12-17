@@ -1,0 +1,5 @@
+digraph "CFG for 'main' function" {
+	label="CFG for 'main' function";
+
+	Node0x5e5faa2462e0 [shape=record,color="#b70d28ff", style=filled, fillcolor="#b70d2870" fontname="Courier",label="{entry:\l|  %0 = tail call i32 (ptr, ...) @printf(ptr nonnull dereferenceable(1)\l... @.fmt.int, i32 720)\l  ret i32 0\l}"];
+}
